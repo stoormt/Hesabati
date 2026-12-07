@@ -2,188 +2,622 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>حساباتي | HESABATI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080706">
+<title>HESABATI | حساباتي</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f0df;font-family:Tahoma,Arial,sans-serif}
-header{padding:25px 18px;background:linear-gradient(135deg,#211a08,#080808);border-bottom:1px solid #9d792b}
-.logo{text-align:center;color:#e5bd59;font-size:27px;font-weight:bold}
-.sub{text-align:center;color:#a99a72;font-size:12px;margin-top:8px}
-main{padding:18px;max-width:650px;margin:auto}
-h2{color:#e5bd59;font-size:18px}
-.balance{background:linear-gradient(135deg,#28200c,#111);border:1px solid #a17b2d;border-radius:18px;padding:22px;text-align:center;margin-bottom:18px}
-.balance small{color:#c4b27e}
-.balance strong{display:block;font-size:30px;color:#f0ca67;margin:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#171717;border:1px solid #493a1c;border-radius:15px;padding:18px 10px;text-align:center;cursor:pointer}
-.card b{display:block;color:#e8c66e;font-size:16px;margin-bottom:8px}
-.card span{font-size:12px;color:#aaa}
-.panel{display:none;background:#151515;border:1px solid #59451f;border-radius:15px;padding:16px;margin-top:18px}
-.panel.active{display:block}
-input,select{width:100%;padding:13px;margin:7px 0 12px;border-radius:9px;border:1px solid #6d5527;background:#090909;color:white;font-size:15px}
-button{background:linear-gradient(135deg,#e5bd59,#9b7021);color:#171107;border:0;padding:13px 16px;border-radius:9px;font-weight:bold;width:100%;font-size:15px;margin-top:5px}
-.back{background:#333;color:white;margin-bottom:12px}
-.item{padding:12px;border-bottom:1px solid #333;font-size:13px}
-.gold{color:#e5bd59}
-footer{text-align:center;color:#71684f;font-size:11px;padding:30px}
+:root{
+ --gold:#f5c75e;
+ --gold2:#b88628;
+ --gold3:#ffe9a6;
+ --black:#080706;
+ --panel:#15120d;
+ --muted:#a69a7d;
+ --line:#6d5127;
+}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% -10%,#48300d 0%,transparent 45%),
+ radial-gradient(ellipse at 100% 70%,#211607 0%,transparent 35%),
+ var(--black);
+ color:#fff4d9;font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;padding-bottom:95px;
+}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+header{
+ padding:24px 18px 17px;text-align:center;
+ background:linear-gradient(145deg,#21190c,#080706 75%);
+ border-bottom:1px solid #94702f;
+ box-shadow:0 8px 35px #d49b2520;
+}
+.brand{
+ font-size:27px;font-weight:900;letter-spacing:3px;
+ color:var(--gold3);
+ text-shadow:0 0 12px #e8b94b,0 0 30px #b77a16;
+}
+.brand small{display:block;font-size:12px;letter-spacing:2px;margin-top:7px;color:#c9a75d}
+.crown{font-size:35px;filter:drop-shadow(0 0 12px #e6b43d)}
+main{max-width:650px;margin:auto;padding:15px}
+.page{display:none;animation:appear .3s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:19px;color:var(--gold3);margin:12px 0 16px}
+h3{font-size:15px;color:var(--gold);margin:5px 0 12px}
+p{color:var(--muted);font-size:13px;line-height:1.8}
+.hero{
+ position:relative;overflow:hidden;padding:23px 18px;border-radius:22px;
+ background:linear-gradient(145deg,#30220e,#15110a 55%,#090807);
+ border:1px solid #b78b3e;
+ box-shadow:0 12px 30px #0009,inset 0 1px 1px #fff2;
+}
+.hero:after{
+ content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+ left:-60px;top:-90px;background:#f7c64c12;filter:blur(8px)
+}
+.hero-label{font-size:13px;color:#c9b17d}
+.balance{
+ font-size:32px;font-weight:bold;color:#ffe49a;margin:13px 0;
+ text-shadow:0 0 17px #dca52b60;
+ direction:ltr;text-align:right
+}
+.currency{font-size:12px;color:#c4a45f}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:14px 0}
+.stat{
+ padding:15px 13px;border:1px solid #70522280;border-radius:15px;
+ background:linear-gradient(145deg,#211b11,#100e0b);
+ box-shadow:0 6px 16px #0007,inset 0 1px #ffffff10;
+ min-width:0
+}
+.stat small{color:#b6a47e;font-size:11px}
+.stat strong{display:block;color:#f6d37e;font-size:18px;margin-top:9px;overflow-wrap:anywhere}
+.section-title{margin:23px 2px 12px;color:#e9c777;font-weight:bold}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.menu-card{
+ min-height:130px;padding:15px 10px;border-radius:17px;
+ background:linear-gradient(145deg,#282012,#100e0b 70%);
+ border:1px solid #795c2b;box-shadow:0 8px 20px #0008,inset 0 1px #fff2;
+ text-align:center;cursor:pointer;transition:.2s
+}
+.menu-card:active{transform:scale(.96)}
+.art{
+ width:58px;height:58px;margin:0 auto 11px;border-radius:17px;
+ display:grid;place-items:center;font-size:30px;
+ color:#ffdf87;
+ background:linear-gradient(145deg,#ffe7a0,#bd8525 40%,#50320c);
+ border:1px solid #ffe6a0;
+ box-shadow:0 6px 0 #4a300c,0 12px 23px #dba33335,inset 0 2px 4px #fff9;
+ text-shadow:0 2px 5px #543500;
+}
+.menu-card b{font-size:13px;color:#ffe4a1}
+.menu-card small{display:block;color:#a99876;font-size:10px;margin-top:7px}
+.card{
+ padding:16px;margin:12px 0;border-radius:17px;
+ background:linear-gradient(145deg,#1e1910,#100e0b);
+ border:1px solid #70522280;
+ box-shadow:0 7px 20px #0008,inset 0 1px #ffffff10;
+}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.field{margin:12px 0}
+label{display:block;color:#cdb77f;font-size:12px;margin-bottom:7px}
+input,select{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #765a2c;background:#090807;color:#fff0c7;
+ outline:none;font-size:14px
+}
+input:focus,select:focus{border-color:#f1c45c;box-shadow:0 0 10px #d7a33330}
+.btn{
+ border:1px solid #f8df99;border-radius:11px;padding:13px 15px;
+ background:linear-gradient(145deg,#fff0ae,#d5a43c 45%,#87570e);
+ color:#1a1104;font-weight:bold;font-size:13px;
+ box-shadow:0 4px 0 #533608,0 8px 17px #d49b2530;
+}
+.btn:active{transform:translateY(2px)}
+.btn.secondary{background:linear-gradient(145deg,#393329,#17130d);color:#f7d989;border-color:#765b2e;box-shadow:none}
+.btn.danger{background:linear-gradient(145deg,#702b21,#36100d);color:white;border-color:#a34b37;box-shadow:none}
+.btn.full{width:100%;margin-top:7px}
+.btn.small{padding:8px 10px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .btn{flex:1}
+.item{
+ padding:13px 0;border-bottom:1px solid #ffffff13;
+ display:flex;justify-content:space-between;align-items:center;gap:8px
+}
+.item:last-child{border:0}
+.item b{font-size:13px}
+.item small{display:block;color:#a99a7b;font-size:10px;margin-top:5px}
+.green{color:#8cdb9a}
+.red{color:#ff9280}
+.gold{color:var(--gold)}
+.progress{height:9px;background:#302719;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#916016,#ffe28a);border-radius:20px}
+.empty{text-align:center;color:#92836a;padding:25px 10px;font-size:13px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:10;
+ display:flex;justify-content:space-around;gap:2px;
+ padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+ background:#0b0907f5;border-top:1px solid #80602b;
+ backdrop-filter:blur(15px)
+}
+nav button{flex:1;background:none;border:0;color:#a99978;font-size:10px;padding:5px 1px}
+nav button span{display:block;font-size:20px;margin-bottom:4px}
+nav button.active{color:#ffdc81;text-shadow:0 0 12px #dca52b}
+.notice{font-size:11px;color:#c4ad7c;line-height:1.8}
+hr{border:0;border-top:1px solid #ffffff17;margin:15px 0}
+.badge{
+ display:inline-block;padding:7px 10px;margin:4px;border-radius:10px;
+ background:linear-gradient(145deg,#4d3916,#171109);
+ border:1px solid #c59a44;color:#ffdf8b;font-size:11px
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">♛ حساباتي</div>
-<div class="sub">HESABATI • إدارة الادخار والسلفة</div>
+ <div class="crown">♛</div>
+ <div class="brand">HESABATI</div>
+ <small style="color:#c5a767;font-size:11px">إدارة أموالك بأسلوب ملكي</small>
 </header>
+
 <main>
-<div class="balance">
-<small>إجمالي رصيد الادخار</small>
-<strong id="balance">0 د.ع</strong>
-<small>إدارة أموالك بذكاء وثقة</small>
-</div>
 
-<div class="grid">
-<div class="card" onclick="show('saving')"><b>♜ القاصّة</b><span>إدارة الادخار والإيداعات</span></div>
-<div class="card" onclick="show('challenge')"><b>🏆 تحدي الادخار</b><span>خطط ومبالغ يومية</span></div>
-<div class="card" onclick="show('loan')"><b>💳 السلفة</b><span>الدفعات والمتبقي</span></div>
-<div class="card" onclick="show('reports')"><b>📊 التقارير</b><span>ملخص الحسابات</span></div>
-<div class="card" onclick="show('history')"><b>📜 السجل</b><span>جميع العمليات</span></div>
-<div class="card" onclick="show('settings')"><b>⚙ الإعدادات</b><span>إدارة حساباتي</span></div>
-</div>
-
-<section id="saving" class="panel">
-<h2>القاصّة والادخار</h2>
-<input id="saveAmount" type="number" placeholder="مبلغ الإيداع بالدينار">
-<button onclick="transaction('deposit')">إضافة إيداع</button>
-<input id="withdrawAmount" type="number" placeholder="مبلغ السحب بالدينار">
-<button onclick="transaction('withdraw')">تسجيل سحب</button>
+<!-- الرئيسية -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-label">إجمالي مدخراتك</div>
+  <div class="balance" id="homeBalance">0</div>
+  <div class="currency">دينار عراقي IQD</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>إجمالي الإيداعات</small><strong id="totalIn">0</strong></div>
+  <div class="stat"><small>إجمالي السحوبات</small><strong id="totalOut">0</strong></div>
+  <div class="stat"><small>المتبقي من السلف</small><strong id="loanRemain">0</strong></div>
+  <div class="stat"><small>عدد الإنجازات</small><strong id="achievementCount">0</strong></div>
+ </div>
+ <div class="section-title">مركز التحكم</div>
+ <div class="menu-grid">
+  <div class="menu-card" onclick="showPage('saving')"><div class="art">✧</div><b>الادخار</b><small>إدارة أموالك ومدخراتك</small></div>
+  <div class="menu-card" onclick="showPage('challenge')"><div class="art">◈</div><b>تحدي الادخار</b><small>خطط وحقق أهدافك</small></div>
+  <div class="menu-card" onclick="showPage('loans')"><div class="art">⬡</div><b>السلفة</b><small>الدفعات والمتبقي</small></div>
+  <div class="menu-card" onclick="showPage('reports')"><div class="art">⌁</div><b>التقارير</b><small>تحليل حساباتك</small></div>
+  <div class="menu-card" onclick="showPage('history')"><div class="art">⟡</div><b>السجل</b><small>كل العمليات السابقة</small></div>
+  <div class="menu-card" onclick="showPage('achievements')"><div class="art">✺</div><b>الإنجازات</b><small>جوائز تقدمك</small></div>
+ </div>
 </section>
 
-<section id="challenge" class="panel">
-<h2>تحدي الادخار</h2>
-<input id="goal" type="number" placeholder="المبلغ المستهدف بالدينار">
-<select id="days">
-<option value="50">50 يوم</option><option value="60">60 يوم</option>
-<option value="70">70 يوم</option><option value="80">80 يوم</option>
-<option value="90">90 يوم</option><option value="100">100 يوم</option>
-<option value="120">120 يوم</option>
-</select>
-<button onclick="makeChallenge()">إنشاء جدول عشوائي</button>
-<div id="challengeResult"></div>
+<!-- الادخار -->
+<section class="page" id="saving">
+ <h2>✧ إدارة الادخار</h2>
+ <div class="hero">
+  <div class="hero-label">رصيد الادخار الحالي</div>
+  <div class="balance" id="savingBalance">0</div>
+  <div class="currency">دينار عراقي</div>
+ </div>
+ <div class="card">
+  <h3>إضافة إيداع</h3>
+  <div class="field"><label>المبلغ بالدينار</label><input id="depositAmount" type="number" min="1" placeholder="مثلاً 25000"></div>
+  <div class="field"><label>ملاحظة (اختياري)</label><input id="depositNote" placeholder="سبب الإيداع"></div>
+  <button class="btn full" onclick="addSaving('in')">＋ تسجيل إيداع</button>
+ </div>
+ <div class="card">
+  <h3>تسجيل سحب</h3>
+  <div class="field"><label>المبلغ بالدينار</label><input id="withdrawAmount" type="number" min="1" placeholder="المبلغ"></div>
+  <div class="field"><label>ملاحظة</label><input id="withdrawNote" placeholder="سبب السحب"></div>
+  <button class="btn danger full" onclick="addSaving('out')">− تسجيل سحب</button>
+ </div>
+ <div class="card">
+  <h3>الرصيد الافتتاحي</h3>
+  <p>إذا عندك مدخرات سابقة قبل استخدام التطبيق، سجّلها هنا مرة واحدة.</p>
+  <input id="openingSaving" type="number" min="0" placeholder="الرصيد السابق">
+  <button class="btn secondary full" onclick="setOpening()">حفظ الرصيد الافتتاحي</button>
+ </div>
 </section>
 
-<section id="loan" class="panel">
-<h2>إدارة السلفة</h2>
-<input id="loanTotal" type="number" placeholder="المبلغ الكلي للسلفة">
-<input id="loanInstallment" type="number" placeholder="قيمة القسط">
-<button onclick="createLoan()">حفظ بيانات السلفة</button>
-<p id="loanInfo" class="gold"></p>
-<input id="payment" type="number" placeholder="مبلغ الدفعة">
-<button onclick="payLoan()">تسجيل دفعة</button>
+<!-- التحدي -->
+<section class="page" id="challenge">
+ <h2>◈ تحدي الادخار</h2>
+ <div class="card">
+  <h3>إنشاء تحدي جديد</h3>
+  <div class="field"><label>هدف الادخار بالدينار</label><input id="goalAmount" type="number" min="1" placeholder="مثلاً 1000000"></div>
+  <div class="field"><label>عدد الأيام</label>
+   <select id="goalDays">
+    <option value="50">50 يوم</option><option value="60">60 يوم</option>
+    <option value="70">70 يوم</option><option value="80">80 يوم</option>
+    <option value="90">90 يوم</option><option value="100">100 يوم</option>
+    <option value="120">120 يوم</option><option value="custom">مدة مخصصة</option>
+   </select>
+  </div>
+  <div class="field" id="customDaysField" style="display:none"><label>المدة المخصصة</label><input id="customDays" type="number" min="1" max="1000"></div>
+  <button class="btn full" onclick="createChallenge()">إنشاء جدول عشوائي</button>
+  <p class="notice">المبالغ اليومية بين 10,000 و20,000 دينار. يجب أن يكون الهدف قابلاً للتحقيق ضمن هذه الحدود.</p>
+ </div>
+ <div id="challengeView"></div>
 </section>
 
-<section id="reports" class="panel">
-<h2>التقارير المالية</h2>
-<div id="reportInfo"></div>
+<!-- السلفة -->
+<section class="page" id="loans">
+ <h2>⬡ إدارة السلفة</h2>
+ <div class="card">
+  <h3>إضافة سلفة</h3>
+  <div class="field"><label>اسم السلفة</label><input id="loanName" placeholder="مثلاً السلفة الأولى"></div>
+  <div class="field"><label>المبلغ الكلي</label><input id="loanTotal" type="number" min="1"></div>
+  <div class="field"><label>قيمة القسط</label><input id="loanInstallment" type="number" min="1"></div>
+  <div class="field"><label>عدد الأشهر</label><input id="loanMonths" type="number" min="1"></div>
+  <button class="btn full" onclick="addLoan()">إضافة السلفة</button>
+ </div>
+ <div class="card">
+  <h3>دفعة سابقة / رصيد افتتاحي</h3>
+  <p>يمكنك تسجيل مجموع ما دفعته قبل استخدام التطبيق لكل سلفة.</p>
+  <select id="openingLoanSelect"></select>
+  <input id="openingLoanPaid" type="number" min="0" placeholder="المبلغ المدفوع سابقاً">
+  <button class="btn secondary full" onclick="addOpeningLoan()">تسجيل الدفعات السابقة</button>
+ </div>
+ <div id="loansList"></div>
 </section>
 
-<section id="history" class="panel">
-<h2>سجل العمليات</h2>
-<div id="historyList"></div>
+<!-- التقارير -->
+<section class="page" id="reports">
+ <h2>⌁ التقارير المالية</h2>
+ <div class="card">
+  <h3>ملخص الادخار</h3>
+  <div id="savingReport"></div>
+ </div>
+ <div class="card">
+  <h3>تقرير السلف</h3>
+  <div id="loanReport"></div>
+ </div>
+ <div class="card">
+  <h3>تقرير الشهر الحالي</h3>
+  <div id="monthReport"></div>
+ </div>
 </section>
 
-<section id="settings" class="panel">
-<h2>الإعدادات</h2>
-<p>حساباتك تحفظ محلياً على هذا الجهاز.</p>
-<button onclick="backup()">تصدير نسخة احتياطية</button>
+<!-- السجل -->
+<section class="page" id="history">
+ <h2>⟡ سجل العمليات</h2>
+ <div class="card">
+  <div class="row"><h3>جميع العمليات</h3><button class="btn small secondary" onclick="renderHistory()">تحديث</button></div>
+  <div id="historyList"></div>
+ </div>
 </section>
-<footer>HESABATI © 2026</footer>
+
+<!-- الإنجازات -->
+<section class="page" id="achievements">
+ <h2>✺ قاعة الإنجازات</h2>
+ <div class="hero">
+  <div class="hero-label">إنجازاتك المكتسبة</div>
+  <div class="balance" id="badgeTotal">0</div>
+  <div class="currency">استمر في التقدم</div>
+ </div>
+ <div class="card"><div id="badgesList"></div></div>
+</section>
+
+<!-- الإعدادات -->
+<section class="page" id="settings">
+ <h2>⚙ الإعدادات والحماية</h2>
+ <div class="card">
+  <h3>حماية التطبيق برمز PIN</h3>
+  <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="رمز من 4 أرقام">
+  <button class="btn full" onclick="setPin()">تعيين / تغيير الرمز</button>
+  <button class="btn secondary full" onclick="removePin()">إيقاف قفل الرمز</button>
+  <p class="notice">احتفظ برمزك في مكان آمن. لا يمكن استرجاعه إذا نسيته.</p>
+ </div>
+ <div class="card">
+  <h3>النسخ الاحتياطي</h3>
+  <button class="btn full" onclick="exportBackup()">تنزيل نسخة احتياطية</button>
+  <div class="field"><label>استعادة نسخة من ملف JSON</label><input id="backupFile" type="file" accept=".json,application/json"></div>
+  <button class="btn secondary full" onclick="importBackup()">استعادة البيانات</button>
+ </div>
+ <div class="card">
+  <h3>إدارة البيانات</h3>
+  <p>بياناتك محفوظة في متصفح هذا الجهاز. لا تمسح بيانات المتصفح قبل أخذ نسخة احتياطية.</p>
+  <button class="btn danger full" onclick="resetApp()">مسح جميع بيانات التطبيق</button>
+ </div>
+ <div class="card">
+  <h3>حول حساباتي</h3>
+  <p>HESABATI — نظام شخصي لإدارة الادخار والسلف بالدينار العراقي.</p>
+  <p>الإصدار 1.0</p>
+ </div>
+</section>
+
 </main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>الرئيسية</button>
+ <button onclick="showPage('saving',this)"><span>✧</span>الادخار</button>
+ <button onclick="showPage('loans',this)"><span>⬡</span>السلفة</button>
+ <button onclick="showPage('history',this)"><span>⟡</span>السجل</button>
+ <button onclick="showPage('settings',this)"><span>⚙</span>الإعدادات</button>
+</nav>
+
 <script>
-const DB="hesabati_db";
-let data={balance:0,history:[],loan:{total:0,paid:0,installment:0}};
-function openDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB,1);
-  req.onupgradeneeded=()=>req.result.createObjectStore("main");
-  req.onsuccess=()=>resolve(req.result);
-  req.onerror=()=>reject(req.error);
+const KEY='hesabati_royal_v1';
+let data={
+ balance:0,opening:0,transactions:[],loans:[],challenge:null,pin:null
+};
+
+function loadData(){
+ try{
+  const saved=localStorage.getItem(KEY);
+  if(saved)data={...data,...JSON.parse(saved)};
+ }catch(e){alert('تعذر قراءة البيانات المحفوظة');}
+}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ renderAll();
+}
+function money(n){
+ return Math.round(Number(n)||0).toLocaleString('en-US');
+}
+function dateNow(){
+ return new Date().toISOString();
+}
+function addTransaction(type,amount,note,extra={}){
+ data.transactions.unshift({
+  id:Date.now()+Math.random(),
+  type,amount:Number(amount),note:note||'',date:dateNow(),...extra
  });
 }
-async function load(){
- try{
-  const db=await openDB();
-  const tx=db.transaction("main","readonly");
-  const req=tx.objectStore("main").get("data");
-  req.onsuccess=()=>{
-   if(req.result)data=req.result;
-   refresh();
-  };
- }catch(e){alert("تعذر فتح التخزين المحلي");}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else{
+  const map={home:0,saving:1,loans:2,history:3,settings:4};
+  const index=map[id];
+  if(index!==undefined)document.querySelectorAll('nav button')[index].classList.add('active');
+ }
+ renderAll();
+ window.scrollTo(0,0);
 }
-async function save(){
- const db=await openDB();
- const tx=db.transaction("main","readwrite");
- tx.objectStore("main").put(data,"data");
+function addSaving(type){
+ const input=document.getElementById(type==='in'?'depositAmount':'withdrawAmount');
+ const note=document.getElementById(type==='in'?'depositNote':'withdrawNote');
+ const amount=Number(input.value);
+ if(!Number.isSafeInteger(amount)||amount<=0)return alert('أدخل مبلغاً صحيحاً');
+ if(type==='out'&&amount>data.balance)return alert('المبلغ أكبر من رصيد الادخار');
+ data.balance+=type==='in'?amount:-amount;
+ addTransaction(type==='in'?'إيداع':'سحب',amount,note.value);
+ input.value='';note.value='';
+ save();
+ alert('تم تسجيل العملية');
 }
-function show(id){
- document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- refresh();
+function setOpening(){
+ if(data.opening!==0)return alert('الرصيد الافتتاحي مسجل مسبقاً. لا يمكن تغييره من هنا.');
+ const n=Number(document.getElementById('openingSaving').value);
+ if(!Number.isSafeInteger(n)||n<0)return alert('أدخل رصيداً صحيحاً');
+ data.opening=n;data.balance+=n;
+ addTransaction('رصيد افتتاحي',n,'رصيد ادخار سابق');
+ save();alert('تم حفظ الرصيد الافتتاحي');
 }
-function money(n){return Number(n||0).toLocaleString("en-US")+" د.ع";}
-async function transaction(type){
- const id=type==="deposit"?"saveAmount":"withdrawAmount";
- const amount=Number(document.getElementById(id).value);
- if(!Number.isSafeInteger(amount)||amount<=0)return alert("أدخل مبلغاً صحيحاً");
- if(type==="withdraw"&&amount>data.balance)return alert("الرصيد غير كافٍ");
- data.balance+=type==="deposit"?amount:-amount;
- data.history.unshift({type,amount,date:new Date().toLocaleString("ar-IQ")});
- await save();refresh();
- document.getElementById(id).value="";
- alert("تم تسجيل العملية");
+function addLoan(){
+ const name=document.getElementById('loanName').value.trim();
+ const total=Number(document.getElementById('loanTotal').value);
+ const installment=Number(document.getElementById('loanInstallment').value);
+ const months=Number(document.getElementById('loanMonths').value);
+ if(!name||![total,installment,months].every(Number.isSafeInteger)||total<=0||installment<=0||months<=0)
+  return alert('أكمل بيانات السلفة بصورة صحيحة');
+ if(installment*months<total)return alert('مجموع الأقساط أقل من مبلغ السلفة. عدّل القسط أو المدة.');
+ const loan={id:Date.now(),name,total,installment,months,paid:0,payments:[]};
+ data.loans.push(loan);
+ addTransaction('إضافة سلفة',total,name,{loanId:loan.id});
+ ['loanName','loanTotal','loanInstallment','loanMonths'].forEach(id=>document.getElementById(id).value='');
+ save();alert('تمت إضافة السلفة');
 }
-async function createLoan(){
- const total=Number(document.getElementById("loanTotal").value);
- const installment=Number(document.getElementById("loanInstallment").value);
- if(!Number.isSafeInteger(total)||!Number.isSafeInteger(installment)||total<=0||installment<=0||installment>total)return alert("تحقق من المبالغ");
- if(data.loan.total>data.loan.paid)return alert("أكمل السلفة الحالية أولاً");
- data.loan={total,paid:0,installment};
- await save();refresh();alert("تم حفظ السلفة");
+function addPayment(id){
+ const loan=data.loans.find(x=>x.id===id);
+ if(!loan)return;
+ const amount=Number(prompt('أدخل مبلغ الدفعة بالدينار'));
+ if(!Number.isSafeInteger(amount)||amount<=0)return;
+ const remain=loan.total-loan.paid;
+ if(amount>remain)return alert('المبلغ أكبر من المتبقي');
+ loan.paid+=amount;
+ loan.payments.push({amount,date:dateNow()});
+ addTransaction('دفعة سلفة',amount,loan.name,{loanId:id});
+ save();alert('تم تسجيل الدفعة');
 }
-async function payLoan(){
- const amount=Number(document.getElementById("payment").value);
- const remaining=data.loan.total-data.loan.paid;
- if(!Number.isSafeInteger(amount)||amount<=0||amount>remaining)return alert("تحقق من مبلغ الدفعة والمتبقي");
- data.loan.paid+=amount;
- data.history.unshift({type:"payment",amount,date:new Date().toLocaleString("ar-IQ")});
- await save();refresh();alert("تم تسجيل الدفعة");
+function addOpeningLoan(){
+ const id=Number(document.getElementById('openingLoanSelect').value);
+ const loan=data.loans.find(x=>x.id===id);
+ const amount=Number(document.getElementById('openingLoanPaid').value);
+ if(!loan)return alert('اختر سلفة');
+ if(!Number.isSafeInteger(amount)||amount<=0||amount>loan.total-loan.paid)return alert('المبلغ غير صحيح');
+ loan.paid+=amount;
+ loan.payments.push({amount,date:dateNow(),opening:true});
+ addTransaction('دفعة سابقة',amount,loan.name,{loanId:id});
+ document.getElementById('openingLoanPaid').value='';
+ save();
 }
-function makeChallenge(){
- const goal=Number(document.getElementById("goal").value);
- const days=Number(document.getElementById("days").value);
- if(!Number.isSafeInteger(goal)||goal<days*10000||goal>days*20000)return alert("الهدف غير ممكن بهذه المدة. يجب أن يكون بين "+money(days*10000)+" و"+money(days*20000));
+function createChallenge(){
+ const goal=Number(document.getElementById('goalAmount').value);
+ let daysValue=document.getElementById('goalDays').value;
+ let days=daysValue==='custom'?Number(document.getElementById('customDays').value):Number(daysValue);
+ if(!Number.isSafeInteger(goal)||goal<=0||!Number.isSafeInteger(days)||days<=0)return alert('أدخل الهدف والمدة بصورة صحيحة');
+ if(goal<days*10000||goal>days*20000)return alert('الهدف غير ممكن. يجب أن يكون بين '+money(days*10000)+' و '+money(days*20000)+' دينار.');
+ if(data.challenge&&!confirm('سيتم استبدال جدول التحدي الحالي. هل تريد المتابعة؟'))return;
  let amounts=Array(days).fill(10000);
  let remaining=goal-days*10000;
  while(remaining>0){
   const i=Math.floor(Math.random()*days);
-  const add=Math.min(remaining,20000-amounts[i]);
+  const add=Math.min(remaining,10000-amounts[i]);
   amounts[i]+=add;remaining-=add;
  }
- document.getElementById("challengeResult").innerHTML="<h3 class='gold'>جدولك اليومي</h3>"+amounts.map((a,i)=>`<div class="item">اليوم ${i+1} : <b class="gold">${money(a)}</b></div>`).join("")+"<p class='gold'>المجموع: "+money(amounts.reduce((a,b)=>a+b,0))+"</p>";
+ // خلط ترتيب المبالغ
+ for(let i=amounts.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [amounts[i],amounts[j]]=[amounts[j],amounts[i]];
+ }
+ data.challenge={goal,days,amounts,done:[],created:dateNow()};
+ save();
 }
-function refresh(){
- document.getElementById("balance").textContent=money(data.balance);
- document.getElementById("loanInfo").textContent="المدفوع: "+money(data.loan.paid)+" | المتبقي: "+money(data.loan.total-data.loan.paid);
- document.getElementById("reportInfo").innerHTML="رصيد الادخار: "+money(data.balance)+"<br>إجمالي السلفة: "+money(data.loan.total)+"<br>المدفوع: "+money(data.loan.paid)+"<br>المتبقي: "+money(data.loan.total-data.loan.paid);
- document.getElementById("historyList").innerHTML=data.history.map(x=>`<div class="item">${x.type==="deposit"?"إيداع":x.type==="withdraw"?"سحب":"دفعة سلفة"} — ${money(x.amount)}<br><small>${x.date}</small></div>`).join("")||"لا توجد عمليات بعد";
+function completeDay(i){
+ const c=data.challenge;
+ if(!c||c.done.includes(i))return;
+ if(data.balance<c.amounts[i])return alert('رصيد الادخار لا يكفي. أضف المبلغ أولاً.');
+ if(!confirm('تأكيد إكمال اليوم '+(i+1)+' بمبلغ '+money(c.amounts[i])+'؟'))return;
+ c.done.push(i);
+ addTransaction('إكمال تحدي',c.amounts[i],'اليوم '+(i+1));
+ save();
 }
-function backup(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hesabati-backup.json";a.click();
- URL.revokeObjectURL(a.href);
+function renderChallenge(){
+ const box=document.getElementById('challengeView'),c=data.challenge;
+ if(!c){box.innerHTML='<div class="empty">لم تنشئ تحدياً بعد</div>';return}
+ const sum=c.done.reduce((a,i)=>a+c.amounts[i],0);
+ let html='<div class="card"><h3>تقدم التحدي</h3><div class="row"><b>'+money(sum)+' د.ع</b><span class="gold">'+c.done.length+' / '+c.days+' يوم</span></div><div class="progress"><span style="width:'+(sum/c.goal*100)+'%"></span></div><p>الهدف: '+money(c.goal)+' د.ع — المتبقي: '+money(c.goal-sum)+' د.ع</p></div><div class="card"><h3>جدول الأيام</h3>';
+ c.amounts.forEach((v,i)=>{
+  const done=c.done.includes(i);
+  html+='<div class="item"><div><b>اليوم '+(i+1)+'</b><small>'+money(v)+' دينار</small></div>'+
+  (done?'<span class="green">✓ مكتمل</span>':'<button class="btn small" onclick="completeDay('+i+')">إكمال اليوم</button>')+'</div>';
+ });
+ html+='</div>';box.innerHTML=html;
 }
-load();
+function renderLoans(){
+ const list=document.getElementById('loansList');
+ const select=document.getElementById('openingLoanSelect');
+ select.innerHTML=data.loans.map(l=>'<option value="'+l.id+'">'+escapeHtml(l.name)+'</option>').join('');
+ if(!data.loans.length){list.innerHTML='<div class="empty">لا توجد سلف مسجلة</div>';return}
+ list.innerHTML=data.loans.map(l=>{
+  const remain=l.total-l.paid;
+  return '<div class="card"><div class="row"><h3>'+escapeHtml(l.name)+'</h3><span class="gold">'+(remain===0?'مكتملة':'قيد التسديد')+'</span></div>'+
+  '<div class="stats"><div class="stat"><small>المبلغ الكلي</small><strong>'+money(l.total)+'</strong></div>'+
+  '<div class="stat"><small>المدفوع</small><strong>'+money(l.paid)+'</strong></div>'+
+  '<div class="stat"><small>المتبقي</small><strong>'+money(remain)+'</strong></div>'+
+  '<div class="stat"><small>القسط الشهري</small><strong>'+money(l.installment)+'</strong></div></div>'+
+  '<div class="progress"><span style="width:'+(l.paid/l.total*100)+'%"></span></div>'+
+  '<p>المدة: '+l.months+' شهر — الأقساط المنجزة تقريبياً: '+Math.floor(l.paid/l.installment)+'</p>'+
+  '<button class="btn full" onclick="addPayment('+l.id+')">＋ تسجيل دفعة</button></div>';
+ }).join('');
+}
+function renderHistory(){
+ const el=document.getElementById('historyList');
+ if(!data.transactions.length){el.innerHTML='<div class="empty">لا توجد عمليات بعد</div>';return}
+ el.innerHTML=data.transactions.map(t=>{
+  const d=new Date(t.date);
+  return '<div class="item"><div><b>'+escapeHtml(t.type)+'</b><small>'+escapeHtml(t.note)+' — '+d.toLocaleDateString('ar-IQ')+' '+d.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'})+'</small></div><b class="'+(['إيداع','رصيد افتتاحي','إكمال تحدي'].includes(t.type)?'green':'gold')+'">'+money(t.amount)+'</b></div>';
+ }).join('');
+}
+function monthTransactions(){
+ const now=new Date();
+ return data.transactions.filter(t=>{
+  const d=new Date(t.date);
+  return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+ });
+}
+function renderReports(){
+ const ins=data.transactions.filter(t=>['إيداع','رصيد افتتاحي'].includes(t.type)).reduce((s,t)=>s+t.amount,0);
+ const outs=data.transactions.filter(t=>t.type==='سحب').reduce((s,t)=>s+t.amount,0);
+ document.getElementById('savingReport').innerHTML=
+ '<div class="item"><span>الرصيد الحالي</span><b>'+money(data.balance)+'</b></div>'+
+ '<div class="item"><span>إجمالي الإيداعات</span><b>'+money(ins)+'</b></div>'+
+ '<div class="item"><span>إجمالي السحوبات</span><b>'+money(outs)+'</b></div>';
+ const paid=data.loans.reduce((s,l)=>s+l.paid,0);
+ const remain=data.loans.reduce((s,l)=>s+l.total-l.paid,0);
+ document.getElementById('loanReport').innerHTML=
+ '<div class="item"><span>عدد السلف</span><b>'+data.loans.length+'</b></div>'+
+ '<div class="item"><span>إجمالي المدفوع</span><b>'+money(paid)+'</b></div>'+
+ '<div class="item"><span>إجمالي المتبقي</span><b>'+money(remain)+'</b></div>';
+ const mt=monthTransactions();
+ const monthPaid=mt.filter(t=>t.type==='دفعة سلفة'||t.type==='دفعة سابقة').reduce((s,t)=>s+t.amount,0);
+ const monthIn=mt.filter(t=>t.type==='إيداع').reduce((s,t)=>s+t.amount,0);
+ const monthOut=mt.filter(t=>t.type==='سحب').reduce((s,t)=>s+t.amount,0);
+ document.getElementById('monthReport').innerHTML=
+ '<div class="item"><span>إيداعات الشهر</span><b>'+money(monthIn)+'</b></div>'+
+ '<div class="item"><span>سحوبات الشهر</span><b>'+money(monthOut)+'</b></div>'+
+ '<div class="item"><span>دفعات السلف هذا الشهر</span><b>'+money(monthPaid)+'</b></div>';
+}
+function getBadges(){
+ const t=data.transactions;
+ const totalIn=t.filter(x=>['إيداع','رصيد افتتاحي'].includes(x.type)).reduce((s,x)=>s+x.amount,0);
+ const paid=data.loans.reduce((s,l)=>s+l.paid,0);
+ const b=[
+  ['البداية الذهبية','أول إيداع',t.some(x=>x.type==='إيداع')],
+  ['جامع الثروة','وصلت إيداعاتك إلى مليون',totalIn>=1000000],
+  ['صاحب الملايين','وصلت إيداعاتك إلى عشرة ملايين',totalIn>=10000000],
+  ['ملتزم بالسداد','سجلت أول دفعة سلفة',paid>0],
+  ['نهاية الالتزام','أكملت تسديد سلفة',data.loans.some(l=>l.paid>=l.total)],
+  ['صانع التحدي','أنشأت تحدي ادخار',!!data.challenge],
+  ['إنجاز التحدي','أكملت جميع أيام التحدي',!!data.challenge&&data.challenge.done.length===data.challenge.days],
+  ['صاحب الاستمرارية','سجلت 7 عمليات ادخار',t.filter(x=>x.type==='إيداع').length>=7]
+ ];
+ return b;
+}
+function renderBadges(){
+ const b=getBadges(),earned=b.filter(x=>x[2]);
+ document.getElementById('badgeTotal').textContent=earned.length;
+ document.getElementById('achievementCount').textContent=earned.length;
+ document.getElementById('badgesList').innerHTML=b.map(x=>
+ '<div class="item"><div><b>'+escapeHtml(x[0])+'</b><small>'+escapeHtml(x[1])+'</small></div><span class="badge">'+(x[2]?'مكتسب':'مقفل')+'</span></div>'
+ ).join('');
+}
+function renderAll(){
+ document.getElementById('homeBalance').textContent=money(data.balance);
+ document.getElementById('savingBalance').textContent=money(data.balance);
+ const ins=data.transactions.filter(t=>['إيداع','رصيد افتتاحي'].includes(t.type)).reduce((s,t)=>s+t.amount,0);
+ const outs=data.transactions.filter(t=>t.type==='سحب').reduce((s,t)=>s+t.amount,0);
+ document.getElementById('totalIn').textContent=money(ins);
+ document.getElementById('totalOut').textContent=money(outs);
+ document.getElementById('loanRemain').textContent=money(data.loans.reduce((s,l)=>s+l.total-l.paid,0));
+ renderChallenge();renderLoans();renderHistory();renderReports();renderBadges();
+}
+function escapeHtml(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='HESABATI-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ a.click();URL.revokeObjectURL(url);
+}
+function importBackup(){
+ const file=document.getElementById('backupFile').files[0];
+ if(!file)return alert('اختر ملف النسخة الاحتياطية');
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(typeof d.balance!=='number'||!Array.isArray(d.transactions)||!Array.isArray(d.loans))throw Error();
+   if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. هل أنت متأكد؟'))return;
+   data=d;save();alert('تمت استعادة النسخة الاحتياطية');
+  }catch(e){alert('الملف غير صالح أو ليس نسخة حساباتي');}
+ };
+ reader.readAsText(file);
+}
+function setPin(){
+ const p=document.getElementById('pinInput').value;
+ if(!/^\d{4}$/.test(p))return alert('الرمز يجب أن يتكون من 4 أرقام');
+ const confirmPin=prompt('أعد كتابة الرمز للتأكيد');
+ if(confirmPin!==p)return alert('الرمزان غير متطابقين');
+ data.pin=p;save();document.getElementById('pinInput').value='';
+ alert('تم تعيين الرمز');
+}
+function removePin(){
+ if(!data.pin)return alert('لا يوجد رمز معين');
+ const p=prompt('أدخل الرمز الحالي');
+ if(p!==data.pin)return alert('الرمز غير صحيح');
+ data.pin=null;save();alert('تم إيقاف الرمز');
+}
+function resetApp(){
+ if(!confirm('تحذير: سيتم حذف كل بياناتك من هذا الجهاز. هل أخذت نسخة احتياطية؟'))return;
+ if(!confirm('تأكيد أخير: هل تريد حذف جميع البيانات؟'))return;
+ localStorage.removeItem(KEY);location.reload();
+}
+document.getElementById('goalDays').addEventListener('change',e=>{
+ document.getElementById('customDaysField').style.display=e.target.value==='custom'?'block':'none';
+});
+loadData();
+if(data.pin){
+ const p=prompt('أدخل رمز PIN لفتح حساباتي');
+ if(p!==data.pin){
+  document.body.innerHTML='<div style="background:#080706;color:#f5c75e;height:100vh;display:grid;place-items:center;text-align:center;font-family:Tahoma"><div><h2>HESABATI</h2><p>رمز الدخول غير صحيح</p><button onclick="location.reload()">إعادة المحاولة</button></div></div>';
+  throw new Error('PIN incorrect');
+ }
+}
+renderAll();
 </script>
 </body>
 </html>
