@@ -1052,7 +1052,8 @@ function renderLoans(){
   '<div class="stat"><small>القسط الشهري</small><strong>'+money(l.installment)+'</strong></div></div>'+
   '<div class="progress"><span style="width:'+(l.paid/l.total*100)+'%"></span></div>'+
   '<p>المدة: '+l.months+' شهر — الأقساط المنجزة تقريبياً: '+Math.floor(l.paid/l.installment)+'</p>'+
-  '<button class="btn full" onclick="addPayment('+l.id+')">＋ تسجيل دفعة</button></div>';
+  '<button class="btn full" onclick="addPayment('+l.id+')">＋ تسجيل دفعة</button>'+
+'<button class="btn danger full" onclick="deleteLoan('+l.id+')">حذف السلفة</button></div>';
  }).join('');
 }
 function renderHistory(){
