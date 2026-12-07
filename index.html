@@ -233,6 +233,61 @@ hr{border:0;border-top:1px solid #ffffff17;margin:15px 0}
  transform:perspective(300px) rotateX(5deg);
  box-shadow:0 7px 0 #4a300c,0 13px 25px #dba33355,inset 0 3px 7px #fff;
  }
+ /* أيقونات مركز التحكم - هوية ذهبية ثلاثية الأبعاد */
+#home .menu-card{
+ position:relative;
+ overflow:hidden;
+ min-height:145px;
+ border:1px solid #b58a43;
+ background:linear-gradient(145deg,#30230f,#100c07 72%);
+ box-shadow:0 9px 0 #090705,0 13px 25px #000b,inset 0 1px 3px #fff3;
+ transition:transform .25s,box-shadow .25s;
+}
+#home .menu-card:before{
+ content:"";
+ position:absolute;
+ width:100px;height:100px;
+ border-radius:50%;
+ top:-55px;right:-35px;
+ background:#ffdb7b18;
+ filter:blur(12px);
+}
+#home .art{
+ width:66px;height:66px;
+ border-radius:20px;
+ display:grid;place-items:center;
+ font-size:34px;
+ color:#fff0b4;
+ border:1px solid #ffe5a0;
+ background:linear-gradient(145deg,#fff0b2 0%,#d6a33d 35%,#80500e 75%,#3d2609);
+ box-shadow:0 7px 0 #4a300c,0 13px 22px #e4ae3e45,inset 0 3px 5px #fff;
+ text-shadow:0 3px 5px #563500;
+}
+#home .menu-card:nth-child(1) .art{
+ background:linear-gradient(145deg,#fff1b8,#d6a43e 45%,#69420c);
+}
+#home .menu-card:nth-child(2) .art{
+ background:linear-gradient(145deg,#f9e8ff,#b78ad8 42%,#48235f);
+ border-color:#e5c4ff;
+}
+#home .menu-card:nth-child(3) .art{
+ background:linear-gradient(145deg,#fff0b2,#c58b28 45%,#593508);
+}
+#home .menu-card:nth-child(4) .art{
+ background:linear-gradient(145deg,#dffff0,#64b99a 45%,#155b48);
+ border-color:#b4f5d7;
+}
+#home .menu-card:nth-child(5) .art{
+ background:linear-gradient(145deg,#e4edff,#829ed2 45%,#273d70);
+ border-color:#c7d8ff;
+}
+#home .menu-card:nth-child(6) .art{
+ background:linear-gradient(145deg,#fff0b2,#d6a33c 45%,#70400a);
+}
+#home .menu-card:active{
+ transform:translateY(3px) scale(.98);
+ box-shadow:0 5px 0 #090705,0 8px 15px #000b;
+ }
 </style>
 </head>
 
