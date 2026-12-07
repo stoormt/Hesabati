@@ -878,6 +878,78 @@ function deleteChallenge(){
   alert('تم حذف التحدي');
 }
 
+function createChallenge(){
+  const goal=Number(document.getElementById('goalAmount').value);
+  const daysValue=document.getElementById('goalDays').value;
+  const days=daysValue==='custom'
+    ? Number(document.getElementById('customDays').value)
+    : Number(daysValue);
+
+  if(!Number.isSafeInteger(goal)||goal<=0||
+     !Number.isSafeInteger(days)||days<=0){
+    return alert('أدخل الهدف والمدة بصورة صحيحة');
+  }
+
+  const extra=goal-days*10000;
+
+  if(goal<days*10000||
+     goal>days*20000||
+     extra%5000!==0){
+    return alert('الهدف غير ممكن. اختر هدفاً يقبل التوزيع بمبالغ 10,000 أو 15,000 أو 20,000 دينار.');
+  }
+
+  if(data.challenge&&
+     !confirm('سيتم استبدال التحدي الحالي. هل تريد المتابعة؟')){
+    return;
+  }
+
+  let amounts=Array(days).fill(10000);
+  let units=extra/5000;
+
+  while(units>0){
+    const available=[];
+    for(let i=0;i<days;i++){
+      if(amounts[i]<20000)available.push(i);
+    }
+    const i=available[Math.floor(Math.random()*available.length)];
+    amounts[i]+=5000;
+    units--;
+  }
+
+  for(let i=amounts.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [amounts[i],amounts[j]]=[amounts[j],amounts[i]];
+  }
+
+  data.challenge={
+    goal:goal,
+    days:days,
+    amounts:amounts,
+    done:[],
+    created:dateNow()
+  };
+
+  save();
+  alert('تم إنشاء جدول التحدي بنجاح');
+}
+
+function completeDay(i){
+  if(!data.challenge)return;
+  if(!Number.isInteger(i)||i<0||i>=data.challenge.days)return;
+  if(data.challenge.done.includes(i))return;
+
+  data.challenge.done.push(i);
+
+  addTransaction(
+    'إكمال تحدي',
+    data.challenge.amounts[i],
+    'إكمال اليوم '+(i+1)
+  );
+
+  save();
+  alert('تم تسجيل إكمال اليوم');
+}
+
 function renderLoans(){
  const list=document.getElementById('loansList');
  const select=document.getElementById('openingLoanSelect');
