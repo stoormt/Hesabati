@@ -950,6 +950,94 @@ function completeDay(i){
   alert('تم تسجيل إكمال اليوم');
 }
 
+function addLoan(){
+ const name=document.getElementById('loanName').value.trim();
+ const total=Number(document.getElementById('loanTotal').value);
+ const installment=Number(document.getElementById('loanInstallment').value);
+ const months=Number(document.getElementById('loanMonths').value);
+
+ if(!name||!Number.isSafeInteger(total)||total<=0||
+    !Number.isSafeInteger(installment)||installment<=0||
+    !Number.isSafeInteger(months)||months<=0){
+  return alert('يرجى إدخال جميع بيانات السلفة بصورة صحيحة');
+ }
+
+ if(installment*months<total){
+  return alert('مجموع الأقساط أقل من مبلغ السلفة، عدّل القسط أو المدة');
+ }
+
+ data.loans.push({
+  id:Date.now()+Math.random(),
+  name,total,installment,months,paid:0,
+  created:dateNow()
+ });
+
+ document.getElementById('loanName').value='';
+ document.getElementById('loanTotal').value='';
+ document.getElementById('loanInstallment').value='';
+ document.getElementById('loanMonths').value='';
+
+ save();
+ alert('تمت إضافة السلفة بنجاح');
+}
+
+function addOpeningLoan(){
+ const id=Number(document.getElementById('openingLoanSelect').value);
+ const amount=Number(document.getElementById('openingLoanPaid').value);
+ const loan=data.loans.find(l=>l.id===id);
+
+ if(!loan)return alert('أضف سلفة أولاً');
+ if(!Number.isSafeInteger(amount)||amount<=0)
+  return alert('أدخل مبلغ الدفعات السابقة بصورة صحيحة');
+
+ if(amount>loan.total-loan.paid)
+  return alert('المبلغ أكبر من المتبقي على السلفة');
+
+ loan.paid+=amount;
+
+ addTransaction(
+  'دفعة سابقة',
+  amount,
+  'دفعات سابقة للسلفة: '+loan.name
+ );
+
+ document.getElementById('openingLoanPaid').value='';
+ save();
+ alert('تم تسجيل الدفعات السابقة بنجاح');
+}
+
+function addPayment(id){
+ const loan=data.loans.find(l=>l.id===id);
+ if(!loan)return alert('السلفة غير موجودة');
+
+ const remaining=loan.total-loan.paid;
+ if(remaining<=0)return alert('هذه السلفة مكتملة');
+
+ const value=prompt(
+  'المتبقي: '+money(remaining)+' دينار\nأدخل مبلغ الدفعة:'
+ );
+
+ if(value===null)return;
+
+ const amount=Number(value);
+ if(!Number.isSafeInteger(amount)||amount<=0)
+  return alert('أدخل مبلغاً صحيحاً');
+
+ if(amount>remaining)
+  return alert('الدفعة أكبر من المبلغ المتبقي');
+
+ loan.paid+=amount;
+
+ addTransaction(
+  'دفعة سلفة',
+  amount,
+  'دفعة للسلفة: '+loan.name
+ );
+
+ save();
+ alert('تم تسجيل الدفعة بنجاح');
+}
+
 function renderLoans(){
  const list=document.getElementById('loansList');
  const select=document.getElementById('openingLoanSelect');
