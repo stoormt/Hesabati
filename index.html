@@ -841,49 +841,43 @@ function addOpeningLoan(){
  document.getElementById('openingLoanPaid').value='';
  save();
 }
-function createChallenge(){
- const goal=Number(document.getElementById('goalAmount').value);
- let daysValue=document.getElementById('goalDays').value;
- let days=daysValue==='custom'?Number(document.getElementById('customDays').value):Number(daysValue);
- if(!Number.isSafeInteger(goal)||goal<=0||!Number.isSafeInteger(days)||days<=0)return alert('أدخل الهدف والمدة بصورة صحيحة');
- if(goal<days*10000||goal>days*20000)return alert('الهدف غير ممكن. يجب أن يكون بين '+money(days*10000)+' و '+money(days*20000)+' دينار.');
- if(data.challenge&&!confirm('سيتم استبدال جدول التحدي الحالي. هل تريد المتابعة؟'))return;
- let amounts=Array(days).fill(10000);
- let remaining=goal-days*10000;
- while(remaining>0){
-  const i=Math.floor(Math.random()*days);
-  const add=Math.min(remaining,10000-amounts[i]);
-  amounts[i]+=add;remaining-=add;
- }
- // خلط ترتيب المبالغ
- for(let i=amounts.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [amounts[i],amounts[j]]=[amounts[j],amounts[i]];
- }
- data.challenge={goal,days,amounts,done:[],created:dateNow()};
- save();
-}
-function completeDay(i){
- const c=data.challenge;
- if(!c||c.done.includes(i))return;
- if(data.balance<c.amounts[i])return alert('رصيد الادخار لا يكفي. أضف المبلغ أولاً.');
- if(!confirm('تأكيد إكمال اليوم '+(i+1)+' بمبلغ '+money(c.amounts[i])+'؟'))return;
- c.done.push(i);
- addTransaction('إكمال تحدي',c.amounts[i],'اليوم '+(i+1));
- save();
-}
+
 function renderChallenge(){
- const box=document.getElementById('challengeView'),c=data.challenge;
- if(!c){box.innerHTML='<div class="empty">لم تنشئ تحدياً بعد</div>';return}
- const sum=c.done.reduce((a,i)=>a+c.amounts[i],0);
- let html='<div class="card"><h3>تقدم التحدي</h3><div class="row"><b>'+money(sum)+' د.ع</b><span class="gold">'+c.done.length+' / '+c.days+' يوم</span></div><div class="progress"><span style="width:'+(sum/c.goal*100)+'%"></span></div><p>الهدف: '+money(c.goal)+' د.ع — المتبقي: '+money(c.goal-sum)+' د.ع</p></div><div class="card"><h3>جدول الأيام</h3>';
- c.amounts.forEach((v,i)=>{
-  const done=c.done.includes(i);
-  html+='<div class="item"><div><b>اليوم '+(i+1)+'</b><small>'+money(v)+' دينار</small></div>'+
-  (done?'<span class="green">✓ مكتمل</span>':'<button class="btn small" onclick="completeDay('+i+')">إكمال اليوم</button>')+'</div>';
- });
- html+='</div>';box.innerHTML=html;
+  const box=document.getElementById('challengeView'),c=data.challenge;
+
+  if(!c){
+    box.innerHTML='<div class="empty">لم تنشئ تحدياً بعد</div>';
+    return;
+  }
+
+  const sum=c.done.reduce((a,i)=>a+c.amounts[i],0);
+
+  let html='<div class="card"><h3>تقدم التحدي</h3>'+
+    '<div class="row"><b>'+money(sum)+' د.ع</b>'+
+    '<span class="gold">'+c.done.length+' / '+c.days+' يوم</span></div>'+
+    '<div class="progress"><span style="width:'+(sum/c.goal*100)+'%"></span></div>'+
+    '<p>الهدف: '+money(c.goal)+' د.ع — المتبقي: '+money(c.goal-sum)+' د.ع</p>'+
+    '<button class="btn danger full" onclick="deleteChallenge()">حذف التحدي الحالي</button>'+
+    '</div><div class="card"><h3>جدول الأيام</h3>';
+
+  c.amounts.forEach((v,i)=>{
+    const done=c.done.includes(i);
+    html+='<div class="item"><div><b>اليوم '+(i+1)+'</b><small>'+money(v)+' دينار</small></div>'+
+      (done?'<span class="green">✓ مكتمل</span>':'<button class="btn small" onclick="completeDay('+i+')">إكمال اليوم</button>')+'</div>';
+  });
+
+  html+='</div>';
+  box.innerHTML=html;
 }
+
+function deleteChallenge(){
+  if(!data.challenge)return;
+  if(!confirm('هل تريد حذف التحدي وجدوله فقط؟'))return;
+  data.challenge=null;
+  save();
+  alert('تم حذف التحدي');
+}
+
 function renderLoans(){
  const list=document.getElementById('loansList');
  const select=document.getElementById('openingLoanSelect');
