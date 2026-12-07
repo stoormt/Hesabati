@@ -562,7 +562,8 @@ hr{border:0;border-top:1px solid #ffffff17;margin:15px 0}
 
 </style>
 </head>
-
+<link rel="manifest" href="/Hesabati/manifest.json">
+<meta name="theme-color" content="#D4AF37">
 <body>
 
 <header>
@@ -1195,5 +1196,12 @@ if(data.pin){
 }
 renderAll();
 </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Hesabati/service-worker.js");
+  });
+}
+ </script>
 </body>
 </html>
