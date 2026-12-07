@@ -1037,7 +1037,19 @@ function addPayment(id){
  save();
  alert('تم تسجيل الدفعة بنجاح');
 }
+function deleteLoan(id){
+ const loan=data.loans.find(l=>l.id===id);
+ if(!loan)return alert('السلفة غير موجودة');
 
+ if(!confirm(
+  'هل تريد حذف السلفة: '+loan.name+'؟\n'+
+  'سيتم حذف بيانات السلفة والمدفوع والمتبقي، لكن سجل العمليات سيبقى محفوظاً.'
+ ))return;
+
+ data.loans=data.loans.filter(l=>l.id!==id);
+ save();
+ alert('تم حذف السلفة بنجاح');
+ }
 function renderLoans(){
  const list=document.getElementById('loansList');
  const select=document.getElementById('openingLoanSelect');
