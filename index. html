@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>حساباتي | HESABATI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f0df;font-family:Tahoma,Arial,sans-serif}
+header{padding:25px 18px;background:linear-gradient(135deg,#211a08,#080808);border-bottom:1px solid #9d792b}
+.logo{text-align:center;color:#e5bd59;font-size:27px;font-weight:bold}
+.sub{text-align:center;color:#a99a72;font-size:12px;margin-top:8px}
+main{padding:18px;max-width:650px;margin:auto}
+h2{color:#e5bd59;font-size:18px}
+.balance{background:linear-gradient(135deg,#28200c,#111);border:1px solid #a17b2d;border-radius:18px;padding:22px;text-align:center;margin-bottom:18px}
+.balance small{color:#c4b27e}
+.balance strong{display:block;font-size:30px;color:#f0ca67;margin:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#171717;border:1px solid #493a1c;border-radius:15px;padding:18px 10px;text-align:center;cursor:pointer}
+.card b{display:block;color:#e8c66e;font-size:16px;margin-bottom:8px}
+.card span{font-size:12px;color:#aaa}
+.panel{display:none;background:#151515;border:1px solid #59451f;border-radius:15px;padding:16px;margin-top:18px}
+.panel.active{display:block}
+input,select{width:100%;padding:13px;margin:7px 0 12px;border-radius:9px;border:1px solid #6d5527;background:#090909;color:white;font-size:15px}
+button{background:linear-gradient(135deg,#e5bd59,#9b7021);color:#171107;border:0;padding:13px 16px;border-radius:9px;font-weight:bold;width:100%;font-size:15px;margin-top:5px}
+.back{background:#333;color:white;margin-bottom:12px}
+.item{padding:12px;border-bottom:1px solid #333;font-size:13px}
+.gold{color:#e5bd59}
+footer{text-align:center;color:#71684f;font-size:11px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">♛ حساباتي</div>
+<div class="sub">HESABATI • إدارة الادخار والسلفة</div>
+</header>
+<main>
+<div class="balance">
+<small>إجمالي رصيد الادخار</small>
+<strong id="balance">0 د.ع</strong>
+<small>إدارة أموالك بذكاء وثقة</small>
+</div>
+
+<div class="grid">
+<div class="card" onclick="show('saving')"><b>♜ القاصّة</b><span>إدارة الادخار والإيداعات</span></div>
+<div class="card" onclick="show('challenge')"><b>🏆 تحدي الادخار</b><span>خطط ومبالغ يومية</span></div>
+<div class="card" onclick="show('loan')"><b>💳 السلفة</b><span>الدفعات والمتبقي</span></div>
+<div class="card" onclick="show('reports')"><b>📊 التقارير</b><span>ملخص الحسابات</span></div>
+<div class="card" onclick="show('history')"><b>📜 السجل</b><span>جميع العمليات</span></div>
+<div class="card" onclick="show('settings')"><b>⚙ الإعدادات</b><span>إدارة حساباتي</span></div>
+</div>
+
+<section id="saving" class="panel">
+<h2>القاصّة والادخار</h2>
+<input id="saveAmount" type="number" placeholder="مبلغ الإيداع بالدينار">
+<button onclick="transaction('deposit')">إضافة إيداع</button>
+<input id="withdrawAmount" type="number" placeholder="مبلغ السحب بالدينار">
+<button onclick="transaction('withdraw')">تسجيل سحب</button>
+</section>
+
+<section id="challenge" class="panel">
+<h2>تحدي الادخار</h2>
+<input id="goal" type="number" placeholder="المبلغ المستهدف بالدينار">
+<select id="days">
+<option value="50">50 يوم</option><option value="60">60 يوم</option>
+<option value="70">70 يوم</option><option value="80">80 يوم</option>
+<option value="90">90 يوم</option><option value="100">100 يوم</option>
+<option value="120">120 يوم</option>
+</select>
+<button onclick="makeChallenge()">إنشاء جدول عشوائي</button>
+<div id="challengeResult"></div>
+</section>
+
+<section id="loan" class="panel">
+<h2>إدارة السلفة</h2>
+<input id="loanTotal" type="number" placeholder="المبلغ الكلي للسلفة">
+<input id="loanInstallment" type="number" placeholder="قيمة القسط">
+<button onclick="createLoan()">حفظ بيانات السلفة</button>
+<p id="loanInfo" class="gold"></p>
+<input id="payment" type="number" placeholder="مبلغ الدفعة">
+<button onclick="payLoan()">تسجيل دفعة</button>
+</section>
+
+<section id="reports" class="panel">
+<h2>التقارير المالية</h2>
+<div id="reportInfo"></div>
+</section>
+
+<section id="history" class="panel">
+<h2>سجل العمليات</h2>
+<div id="historyList"></div>
+</section>
+
+<section id="settings" class="panel">
+<h2>الإعدادات</h2>
+<p>حساباتك تحفظ محلياً على هذا الجهاز.</p>
+<button onclick="backup()">تصدير نسخة احتياطية</button>
+</section>
+<footer>HESABATI © 2026</footer>
+</main>
+<script>
+const DB="hesabati_db";
+let data={balance:0,history:[],loan:{total:0,paid:0,installment:0}};
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("main");
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function load(){
+ try{
+  const db=await openDB();
+  const tx=db.transaction("main","readonly");
+  const req=tx.objectStore("main").get("data");
+  req.onsuccess=()=>{
+   if(req.result)data=req.result;
+   refresh();
+  };
+ }catch(e){alert("تعذر فتح التخزين المحلي");}
+}
+async function save(){
+ const db=await openDB();
+ const tx=db.transaction("main","readwrite");
+ tx.objectStore("main").put(data,"data");
+}
+function show(id){
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ refresh();
+}
+function money(n){return Number(n||0).toLocaleString("en-US")+" د.ع";}
+async function transaction(type){
+ const id=type==="deposit"?"saveAmount":"withdrawAmount";
+ const amount=Number(document.getElementById(id).value);
+ if(!Number.isSafeInteger(amount)||amount<=0)return alert("أدخل مبلغاً صحيحاً");
+ if(type==="withdraw"&&amount>data.balance)return alert("الرصيد غير كافٍ");
+ data.balance+=type==="deposit"?amount:-amount;
+ data.history.unshift({type,amount,date:new Date().toLocaleString("ar-IQ")});
+ await save();refresh();
+ document.getElementById(id).value="";
+ alert("تم تسجيل العملية");
+}
+async function createLoan(){
+ const total=Number(document.getElementById("loanTotal").value);
+ const installment=Number(document.getElementById("loanInstallment").value);
+ if(!Number.isSafeInteger(total)||!Number.isSafeInteger(installment)||total<=0||installment<=0||installment>total)return alert("تحقق من المبالغ");
+ if(data.loan.total>data.loan.paid)return alert("أكمل السلفة الحالية أولاً");
+ data.loan={total,paid:0,installment};
+ await save();refresh();alert("تم حفظ السلفة");
+}
+async function payLoan(){
+ const amount=Number(document.getElementById("payment").value);
+ const remaining=data.loan.total-data.loan.paid;
+ if(!Number.isSafeInteger(amount)||amount<=0||amount>remaining)return alert("تحقق من مبلغ الدفعة والمتبقي");
+ data.loan.paid+=amount;
+ data.history.unshift({type:"payment",amount,date:new Date().toLocaleString("ar-IQ")});
+ await save();refresh();alert("تم تسجيل الدفعة");
+}
+function makeChallenge(){
+ const goal=Number(document.getElementById("goal").value);
+ const days=Number(document.getElementById("days").value);
+ if(!Number.isSafeInteger(goal)||goal<days*10000||goal>days*20000)return alert("الهدف غير ممكن بهذه المدة. يجب أن يكون بين "+money(days*10000)+" و"+money(days*20000));
+ let amounts=Array(days).fill(10000);
+ let remaining=goal-days*10000;
+ while(remaining>0){
+  const i=Math.floor(Math.random()*days);
+  const add=Math.min(remaining,20000-amounts[i]);
+  amounts[i]+=add;remaining-=add;
+ }
+ document.getElementById("challengeResult").innerHTML="<h3 class='gold'>جدولك اليومي</h3>"+amounts.map((a,i)=>`<div class="item">اليوم ${i+1} : <b class="gold">${money(a)}</b></div>`).join("")+"<p class='gold'>المجموع: "+money(amounts.reduce((a,b)=>a+b,0))+"</p>";
+}
+function refresh(){
+ document.getElementById("balance").textContent=money(data.balance);
+ document.getElementById("loanInfo").textContent="المدفوع: "+money(data.loan.paid)+" | المتبقي: "+money(data.loan.total-data.loan.paid);
+ document.getElementById("reportInfo").innerHTML="رصيد الادخار: "+money(data.balance)+"<br>إجمالي السلفة: "+money(data.loan.total)+"<br>المدفوع: "+money(data.loan.paid)+"<br>المتبقي: "+money(data.loan.total-data.loan.paid);
+ document.getElementById("historyList").innerHTML=data.history.map(x=>`<div class="item">${x.type==="deposit"?"إيداع":x.type==="withdraw"?"سحب":"دفعة سلفة"} — ${money(x.amount)}<br><small>${x.date}</small></div>`).join("")||"لا توجد عمليات بعد";
+}
+function backup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hesabati-backup.json";a.click();
+ URL.revokeObjectURL(a.href);
+}
+load();
+</script>
+</body>
+</html>
